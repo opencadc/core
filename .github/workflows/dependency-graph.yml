@@ -22,18 +22,18 @@ jobs:
           - cadc-log
 
     steps:
-      - uses: opencadc/.github/.github/actions/setup-gradle-env@main
+    - uses: opencadc/.github/.github/actions/setup-gradle-env@main
       with:
         java-version: 11
 
       # 2. Links the root Gradle wrapper into the standalone subdirectory
-      - name: Link root Gradle wrapper into ${{ matrix.project }}
-        run: |
+    - name: Link root Gradle wrapper into ${{ matrix.project }}
+      run: |
           ln -sf "$GITHUB_WORKSPACE/gradlew" "${{ matrix.project }}/gradlew"
           ln -sfn "$GITHUB_WORKSPACE/gradle" "${{ matrix.project }}/gradle"
 
       # 3. Resolves and uploads the dependency graph using your root wrapper
-      - name: Submit dependencies for ${{ matrix.project }}
-        uses: gradle/actions/dependency-submission@v4
-        with:
+    - name: Submit dependencies for ${{ matrix.project }}
+      uses: gradle/actions/dependency-submission@v4
+      with:
           build-root-directory: ${{ matrix.project }}
