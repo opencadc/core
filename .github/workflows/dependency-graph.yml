@@ -20,6 +20,7 @@ jobs:
           - cadc-util
           - cadc-rest
           - cadc-log
+          - cadc-quality
 
     steps:
     - uses: opencadc/.github/.github/actions/setup-gradle-env@main

@@ -9,7 +9,24 @@ configurations {
 dependencies {
     testImplementation 'com.puppycrawl.tools:checkstyle:10.12.5'
     checkstyleDep 'org.opencadc:cadc-quality:[1.1,1.2)'
+
+    // work around for gradle 6 until support dropped
+    attributesSchema {
+        attribute(Attribute.of('org.gradle.jvm.environment', String)) {
+            disambiguationRules.add(StandardJvmRule)
+        }
+    }
 }
+
+class StandardJvmRule implements AttributeDisambiguationRule<String> {
+    @Override
+    void execute(MultipleCandidatesDetails<String> details) {
+        if (details.candidateValues.contains('standard-jvm')) {
+            details.closestMatch('standard-jvm')
+        }
+    }
+}
+
 
 checkstyle {
     ignoreFailures = false
