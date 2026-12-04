@@ -37,4 +37,5 @@ jobs:
     - name: Submit dependencies for ${{ matrix.project }}
       uses: gradle/actions/dependency-submission@v4
       with:
+          dependency-graph-include-configurations: 'runtimeClasspath'
           build-root-directory: ${{ matrix.project }}
