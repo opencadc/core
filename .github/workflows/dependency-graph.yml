@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   dependency-graph:
+    if: github.repository_owner == 'opencadc' || github.event_name == 'workflow_dispatch'
     uses: opencadc/.github/.github/workflows/reusable-dependency-graph.yml@main
     with:
       projects: '["cadc-util", "cadc-rest", "cadc-log", "cadc-quality"]'
